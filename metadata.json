@@ -1,0 +1,8 @@
+{
+  "name": "Remix EduExam Toán \u0026 Thi Trực Tuyến",
+  "description": "Hệ thống tải đề thi định dạng PDF/LaTeX, tổ chức thi trực tuyến cho học sinh với chấm điểm tự động và hướng dẫn giải chi tiết.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

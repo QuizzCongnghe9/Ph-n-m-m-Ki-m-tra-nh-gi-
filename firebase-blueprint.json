@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Thông tin hồ sơ học sinh hoặc giáo viên đăng nhập thi.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID của người dùng",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Họ và tên thí sinh",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "studentCode": {
+          "type": "string",
+          "description": "Số báo danh hoặc mã học sinh",
+          "maxLength": 40
+        },
+        "className": {
+          "type": "string",
+          "description": "Lớp học",
+          "maxLength": 40
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "Tên trường",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Vai trò tài khoản",
+          "enum": ["student", "teacher"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian tạo hồ sơ"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật hồ sơ"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Đề thi được nạp từ tệp PDF/LaTeX/Word gồm các phần I, II, III, IV và đáp án.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "examCode": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "schoolYear": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "sourceFileName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sections": {
+          "type": "array",
+          "description": "Danh sách các phần thi và câu hỏi đã phân tách"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "authorId", "title", "subject", "durationMinutes", "isPublished", "sections", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Bài làm và kết quả chấm điểm của thí sinh cho một đề thi.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "studentCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "answers": {
+          "type": "object",
+          "description": "Câu trả lời của thí sinh theo mã câu hỏi"
+        },
+        "mcqScore": {
+          "type": "number"
+        },
+        "tfScore": {
+          "type": "number"
+        },
+        "shortScore": {
+          "type": "number"
+        },
+        "autoTotalScore": {
+          "type": "number"
+        },
+        "maxAutoScore": {
+          "type": "number"
+        },
+        "essayScore": {
+          "type": "number"
+        },
+        "essayMaxScore": {
+          "type": "number"
+        },
+        "teacherFeedback": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "graded"]
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "studentUid", "studentName", "examId", "examTitle", "answers", "mcqScore", "tfScore", "shortScore", "autoTotalScore", "maxAutoScore", "essayMaxScore", "durationSeconds", "status", "submittedAt", "updatedAt"]
+    },
+    "AdminBackup": {
+      "title": "AdminBackup",
+      "description": "Bản sao lưu dữ liệu phòng thi do tài khoản Giáo viên quản trị đồng bộ tự động.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "domain": {
+          "type": "string",
+          "enum": ["settings", "students", "teachers", "exams", "rooms", "assignments", "submissions", "overrides", "matrices", "bank"]
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "totalChunks": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "description": "Danh sách bản ghi theo từng nhóm dữ liệu"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "authorId", "domain", "chunkIndex", "totalChunks", "items", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/StudentProfile"
+      },
+      "description": "Hồ sơ thí sinh đăng nhập bằng Google"
+    },
+    "/exams/{examId}": {
+      "schema": {
+        "$ref": "#/entities/Exam"
+      },
+      "description": "Kho đề thi đã chuẩn hoá từ tệp tải lên"
+    },
+    "/submissions/{submissionId}": {
+      "schema": {
+        "$ref": "#/entities/Submission"
+      },
+      "description": "Lịch sử nộp bài và kết quả chấm điểm của học sinh"
+    },
+    "/admin_backups/{backupId}": {
+      "schema": {
+        "$ref": "#/entities/AdminBackup"
+      },
+      "description": "Sao lưu và đồng bộ tự động dữ liệu giáo viên quản trị"
+    }
+  }
+}
